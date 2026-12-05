@@ -3,6 +3,8 @@
 TC kimlik numarası, vergi kimlik numarası (VKN) ve Türkiye IBAN'ı doğrular. Bağımlılık yok.
 Form doğrulama, kayıt ekranı ve fatura/ödeme işlemlerinde yazım hatalarını yakalamak için.
 
+**Tarayıcıda dene:** https://westrox1337.github.io/tr-kimlik/
+
 ```python
 from tr_kimlik import tckn_gecerli, vkn_gecerli, iban_gecerli, iban_bicimle, iban_banka, tur_bul
 

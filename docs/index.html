@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCKN, VKN ve IBAN doğrula — tr-kimlik</title>
+<meta name="description" content="TC kimlik no, vergi kimlik no ve Türkiye IBAN'ını tarayıcında doğrula. Hiçbir yere gönderilmez.">
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+  <h1>TCKN, VKN ve IBAN doğrula</h1>
+  <p class="alt">Numarayı yaz, türünü kendisi bulur. Doğrulama tarayıcında yapılır, numara hiçbir yere gönderilmez.</p>
+
+  <div class="kart">
+    <label for="numara">Numara</label>
+    <input id="numara" type="text" autocomplete="off" spellcheck="false" value="TR33 0006 1005 1978 6457 8413 26"
+           aria-describedby="sonuc">
+    <p id="sonuc" class="sonuc" aria-live="polite"></p>
+    <p class="soluk">Örnekler:
+      <a href="#" data-ornek="10000000146">10000000146</a> ·
+      <a href="#" data-ornek="4540536920">4540536920</a> ·
+      <a href="#" data-ornek="10000000147">10000000147</a></p>
+  </div>
+
+  <p class="soluk">Geçerli olması numaranın gerçekten var olduğunu ya da birine ait olduğunu göstermez;
+    yalnızca yazım hatası olmadığını gösterir.</p>
+
+  <footer>Kaynak kodu ve Python kütüphanesi:
+    <a href="https://github.com/westrox1337/tr-kimlik">github.com/westrox1337/tr-kimlik</a></footer>
+</main>
+
+<script src="tr-kimlik.js"></script>
+<script>
+  const giris = document.getElementById("numara"), sonuc = document.getElementById("sonuc");
+  const ADLAR = { tckn: "TC kimlik numarası", vkn: "vergi kimlik numarası", iban: "IBAN" };
+
+  function guncelle() {
+    const d = giris.value;
+    if (!d.trim()) { sonuc.textContent = ""; return; }
+    const tur = TrKimlik.turBul(d);
+    sonuc.className = "sonuc " + (tur ? "iyi" : "kotu");
+    if (!tur) {
+      const uzunluk = d.replace(/[\s-]/g, "").length;
+      sonuc.textContent = "Geçersiz. " + (uzunluk === 11 ? "TCKN kontrol haneleri tutmuyor."
+        : uzunluk === 10 ? "VKN kontrol hanesi tutmuyor."
+        : /^tr/i.test(d.trim()) ? "IBAN TR + 24 hane olmalı ve kontrol hanesi tutmalı."
+        : "TCKN 11, VKN 10 hane; IBAN TR ile başlar.");
+    } else if (tur === "iban") {
+      const banka = TrKimlik.ibanBanka(d);
+      sonuc.textContent = "Geçerli IBAN: " + TrKimlik.ibanBicimle(d) + (banka ? " (" + banka + ")" : "");
+    } else {
+      sonuc.textContent = "Geçerli " + ADLAR[tur] + ".";
+    }
+  }
+  giris.addEventListener("input", guncelle);
+  document.querySelectorAll("[data-ornek]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); giris.value = a.dataset.ornek; guncelle(); giris.focus();
+  }));
+  guncelle();
+</script>
+</body>
+</html>
