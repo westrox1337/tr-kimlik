@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tr-kimlik"
+version = "0.1.0"
+description = "TC kimlik no, vergi kimlik no (VKN) ve Türkiye IBAN doğrulama. Bağımlılık yok."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "westrox1337" }]
+
+[project.scripts]
+tr-kimlik = "tr_kimlik.__main__:main"
+
+[tool.setuptools]
+packages = ["tr_kimlik"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
